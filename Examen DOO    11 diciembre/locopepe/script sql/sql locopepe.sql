@@ -1,0 +1,20 @@
+CREATE DATABASE IF NOT EXISTS locopepe CHARACTER SET utf8mb4;
+USE locopepe;
+CREATE TABLE IF NOT EXISTS cliente (
+ rut VARCHAR(10) PRIMARY KEY,
+ nombre VARCHAR(60) NOT NULL
+ );
+CREATE TABLE IF NOT EXISTS pedido (
+ codigo VARCHAR(7) PRIMARY KEY,
+ tipo VARCHAR(12) NOT NULL,
+ rut_cliente VARCHAR(10) NOT NULL,
+ estado VARCHAR(15) NOT NULL,
+ cantidad INT NOT NULL,
+ tamano VARCHAR(2) NULL,
+ topping VARCHAR(15) NULL,
+ volumen_ml INT NULL,
+ sabor VARCHAR(10) NULL,
+ combo VARCHAR(12) NULL,
+ descuento_pct INT NULL,
+ FOREIGN KEY (rut_cliente) REFERENCES cliente(rut)
+);
