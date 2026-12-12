@@ -1,3 +1,0 @@
-# Desarrollo Orientado a Objetos
-
-
